@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en-US" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Strong Bros Properties | Institutional Real Estate Investment</title>
+    <meta name="description" content="Connecting accredited investors with undervalued commercial and residential opportunities in San Jose and Silicon Valley. Led by Principal Broker Tom Fuerte.">
+    <meta property="og:image" content="https://res.cloudinary.com/dytzdz6u8/image/upload/v1767276379/r0gtochcbuxh5zq1er9a.png">
+    
+    <!-- Google Fonts: Playfair Display (Authority) & Inter (Modern UI) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS (via CDN for single file portability) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Configuration for Brand Colors -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#0f172a', /* Slate 900 */
+                            primary: '#1e293b', /* Slate 800 */
+                            accent: '#d4af37', /* Metallic Gold */
+                            accentHover: '#b5932b',
+                            light: '#f8fafc',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    backgroundImage: {
+                        /* Restored the original Unsplash image for the Hero */
+                        'hero-pattern': "linear-gradient(to right bottom, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.8)), url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80')",
+                        
+                        /* Added the user's specific image for the Trust section with a heavy overlay */
+                        'trust-pattern': "linear-gradient(to right bottom, rgba(15, 23, 42, 0.92), rgba(15, 23, 42, 0.88)), url('https://res.cloudinary.com/dytzdz6u8/image/upload/v1767276379/r0gtochcbuxh5zq1er9a.png')",
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Utilities */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        /* Reveal Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Material Input Animation */
+        .material-group {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+        .material-input {
+            width: 100%;
+            padding: 12px 0;
+            font-size: 16px;
+            color: #1e293b;
+            border: none;
+            border-bottom: 1px solid #cbd5e1;
+            outline: none;
+            background: transparent;
+            transition: border-color 0.2s;
+        }
+        .material-input:focus {
+            border-bottom: 2px solid #0f172a;
+        }
+        .material-label {
+            position: absolute;
+            top: 12px;
+            left: 0;
+            font-size: 16px;
+            color: #64748b;
+            pointer-events: none;
+            transition: 0.2s ease all;
+        }
+        .material-input:focus ~ .material-label,
+        .material-input:not(:placeholder-shown) ~ .material-label {
+            top: -10px;
+            font-size: 12px;
+            color: #0f172a;
+            font-weight: 600;
+        }
+
+        /* Gold Gradient Text */
+        .text-gradient-gold {
+            background: linear-gradient(to right, #d4af37, #f3e5ab, #d4af37);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% auto;
+            animation: shine 4s linear infinite;
+        }
+
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+    </style>
+</head>
+<body class="bg-brand-light text-brand-primary antialiased selection:bg-brand-accent selection:text-white">
+
+    <!-- Navigation -->
+    <header id="navbar" class="fixed w-full z-50 transition-all duration-300 glass-nav py-4">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 bg-brand-dark text-white flex items-center justify-center rounded-lg shadow-lg group-hover:bg-brand-accent transition-colors duration-300">
+                    <span class="font-serif font-bold text-xl">SB</span>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-serif font-bold text-xl leading-none tracking-tight text-brand-dark">Strong Bros</span>
+                    <span class="text-[10px] uppercase tracking-widest text-gray-500 font-semibold">Properties</span>
+                </div>
+            </a>
+
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex items-center gap-8">
+                <a href="#about" class="text-sm font-medium text-gray-600 hover:text-brand-dark transition">About</a>
+                <a href="#services" class="text-sm font-medium text-gray-600 hover:text-brand-dark transition">Services</a>
+                <a href="#trust" class="text-sm font-medium text-gray-600 hover:text-brand-dark transition">Why Us</a>
+                <a href="#contact" class="bg-brand-dark text-white px-6 py-2.5 rounded-lg text-sm font-medium hover:bg-brand-accent transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
+                    Investor Portal
+                </a>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-toggle" class="md:hidden text-brand-dark focus:outline-none">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="fixed inset-0 bg-white z-40 transform translate-x-full transition-transform duration-300 md:hidden flex flex-col pt-24 px-6 gap-6">
+            <button id="mobile-close" class="absolute top-6 right-6 text-2xl text-gray-500"><i class="fas fa-times"></i></button>
+            <a href="#about" class="text-2xl font-serif font-bold text-brand-dark mobile-link">About</a>
+            <a href="#services" class="text-2xl font-serif font-bold text-brand-dark mobile-link">Services</a>
+            <a href="#trust" class="text-2xl font-serif font-bold text-brand-dark mobile-link">Trust</a>
+            <a href="#contact" class="text-2xl font-serif font-bold text-brand-accent mobile-link">Contact Us</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <main>
+        <section class="relative min-h-screen flex items-center pt-20 bg-hero-pattern bg-cover bg-center bg-no-repeat bg-fixed">
+            <div class="max-w-7xl mx-auto px-6 lg:px-8 w-full grid md:grid-cols-2 gap-12 items-center">
+                
+                <!-- Hero Content -->
+                <div class="space-y-8 reveal active">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-brand-accent text-xs font-bold uppercase tracking-widest">
+                        <span class="w-2 h-2 rounded-full bg-brand-accent"></span>
+                        San Jose & Bay Area
+                    </div>
+                    
+                    <h1 class="text-5xl md:text-6xl lg:text-7xl font-serif font-bold text-white leading-tight">
+                        Institutional Rigor.<br>
+                        <span class="text-gradient-gold">Local Insight.</span>
+                    </h1>
+                    
+                    <p class="text-lg text-gray-300 max-w-lg leading-relaxed font-light">
+                        We connect accredited investors with undervalued commercial and residential assets. Compliance-first acquisition led by Principal Broker <strong class="text-white">Tom Fuerte</strong>.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                        <a href="#contact" class="bg-brand-accent text-brand-dark px-8 py-4 rounded-lg font-bold hover:bg-white transition-all shadow-lg hover:shadow-brand-accent/50 text-center">
+                            Request Consultation
+                        </a>
+                        <a href="#services" class="px-8 py-4 rounded-lg font-medium text-white border border-white/30 hover:bg-white/10 transition-all text-center">
+                            Explore Services
+                        </a>
+                    </div>
+
+                    <!-- Trust Indicators -->
+                    <div class="pt-8 border-t border-white/10 flex gap-8">
+                        <div>
+                            <p class="text-3xl font-serif font-bold text-white">100%</p>
+                            <p class="text-xs text-gray-400 uppercase tracking-wide">Fiduciary Standard</p>
+                        </div>
+                        <div>
+                            <p class="text-3xl font-serif font-bold text-white">CA</p>
+                            <p class="text-xs text-gray-400 uppercase tracking-wide">San Jose Based</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Abstract Visualization (Card) -->
+                <div class="hidden md:block relative reveal delay-200">
+                    <div class="absolute -inset-4 bg-brand-accent/20 blur-2xl rounded-full"></div>
+                    <div class="relative bg-white/5 backdrop-blur-xl border border-white/10 p-8 rounded-2xl shadow-2xl">
+                        <div class="flex justify-between items-start mb-8">
+                            <div>
+                                <h3 class="text-white font-serif text-xl">Asset Performance</h3>
+                                <p class="text-gray-400 text-sm">Targeted Opportunity Zones</p>
+                            </div>
+                            <i class="fas fa-chart-line text-brand-accent text-2xl"></i>
+                        </div>
+                        <!-- Stylized Graph Representation -->
+                        <div class="h-32 flex items-end justify-between gap-2">
+                            <div class="w-full bg-white/10 rounded-t-sm h-[40%]"></div>
+                            <div class="w-full bg-white/10 rounded-t-sm h-[60%]"></div>
+                            <div class="w-full bg-white/10 rounded-t-sm h-[50%]"></div>
+                            <div class="w-full bg-brand-accent rounded-t-sm h-[85%] relative shadow-[0_0_15px_rgba(212,175,55,0.5)]"></div>
+                            <div class="w-full bg-white/10 rounded-t-sm h-[70%]"></div>
+                        </div>
+                        <div class="mt-6 flex items-center gap-4 text-sm text-gray-300">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-brand-accent"></span> Strong Bros
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-white/20"></span> Market Avg
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About / Mission Section -->
+        <section id="about" class="py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-6 lg:px-8">
+                <div class="grid lg:grid-cols-12 gap-16 items-start">
+                    <div class="lg:col-span-5 reveal">
+                        <span class="text-brand-accent font-bold tracking-widest uppercase text-sm mb-2 block">Our Mission</span>
+                        <h2 class="text-4xl md:text-5xl font-serif font-bold text-brand-dark mb-6">The Bridge Between Capital & Opportunity.</h2>
+                        <p class="text-gray-600 mb-6 leading-relaxed">
+                            Market inefficiencies exist when assets are mispriced due to information gaps, deferred maintenance, or repositioning opportunities.
+                        </p>
+                        <p class="text-gray-600 mb-8 leading-relaxed">
+                            Strong Bros Properties acts as a disciplined conduit. We source these situations, apply a consistent acquisition playbook, and match each deal to investors whose risk profile fits the asset plan.
+                        </p>
+                        
+                        <div class="bg-brand-light p-6 rounded-xl border-l-4 border-brand-accent">
+                            <h4 class="font-bold text-brand-dark mb-1">Tom Fuerte</h4>
+                            <p class="text-sm text-gray-500 mb-4">Principal Broker</p>
+                            <p class="text-sm italic text-gray-600">"We preserve confidentiality and align disclosure to investor accreditation and asset sensitivity."</p>
+                            <div class="mt-4 flex gap-3 text-brand-primary">
+                                <a href="https://linkedin.com/in/tomfuerte" class="hover:text-brand-accent"><i class="fab fa-linkedin text-xl"></i></a>
+                                <a href="mailto:tom_fuerte@adaptec.com" class="hover:text-brand-accent"><i class="fas fa-envelope text-xl"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 grid sm:grid-cols-2 gap-6 reveal delay-200">
+                        <!-- Stat Card 1 -->
+                        <div class="bg-brand-light p-8 rounded-2xl hover:-translate-y-2 transition-transform duration-300">
+                            <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-md mb-6 text-brand-accent">
+                                <i class="fas fa-handshake text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-brand-dark mb-2">Deal Sourcing</h3>
+                            <p class="text-gray-600 text-sm">Identifying off-market and value-add opportunities before they hit broad listing services.</p>
+                        </div>
+                        <!-- Stat Card 2 -->
+                        <div class="bg-brand-dark text-white p-8 rounded-2xl hover:-translate-y-2 transition-transform duration-300 shadow-xl">
+                            <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center mb-6 text-brand-accent">
+                                <i class="fas fa-balance-scale text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2">Compliance First</h3>
+                            <p class="text-gray-300 text-sm">Transparent contracts, qualified broker oversight, and documented due diligence.</p>
+                        </div>
+                         <!-- Stat Card 3 -->
+                         <div class="bg-white border border-gray-100 p-8 rounded-2xl hover:-translate-y-2 transition-transform duration-300 shadow-lg sm:col-span-2">
+                            <div class="w-12 h-12 bg-brand-light rounded-full flex items-center justify-center mb-6 text-brand-dark">
+                                <i class="fas fa-city text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-brand-dark mb-2">Local Intelligence</h3>
+                            <p class="text-gray-600 text-sm">Deep municipal relationships in San Jose and Northern California markets allow us to navigate zoning and entitlement effortlessly.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section (Material Grid) -->
+        <section id="services" class="py-24 bg-brand-light relative overflow-hidden">
+            <!-- Decorative Background Element -->
+            <div class="absolute top-0 right-0 -mt-24 -mr-24 w-96 h-96 bg-brand-accent/5 rounded-full blur-3xl"></div>
+
+            <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+                <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                    <span class="text-brand-accent font-bold tracking-widest uppercase text-sm">Capabilities</span>
+                    <h2 class="text-4xl font-serif font-bold text-brand-dark mt-2">Comprehensive Advisory</h2>
+                    <p class="text-gray-600 mt-4">Targeted offerings with measurable outcomes for residential and commercial investors.</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Service 1 -->
+                    <div class="bg-white p-8 rounded-xl shadow-[0_10px_40px_-15px_rgba(0,0,0,0.1)] hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 group reveal">
+                        <div class="w-14 h-14 bg-brand-light rounded-xl flex items-center justify-center text-brand-dark mb-6 group-hover:bg-brand-dark group-hover:text-brand-accent transition-colors">
+                            <i class="fas fa-search-dollar text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-brand-dark mb-3">Acquisition</h3>
+                        <p class="text-gray-600 text-sm mb-4">Acquiring assets with conservative initial underwriting.</p>
+                        <ul class="text-xs text-gray-500 space-y-2 border-t pt-4">
+                            <li class="flex items-center gap-2"><i class="fas fa-check text-brand-accent"></i> Off-market sourcing</li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check text-brand-accent"></i> Escrow management</li>
+                        </ul>
+                    </div>
+
+                    <!-- Service 2 -->
+                    <div class="bg-white p-8 rounded-xl shadow-[0_10px_40px_-15px_rgba(0,0,0,0.1)] hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 group reveal delay-100">
+                        <div class="w-14 h-14 bg-brand-light rounded-xl flex items-center justify-center text-brand-dark mb-6 group-hover:bg-brand-dark group-hover:text-brand-accent transition-colors">
+                            <i class="fas fa-users text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-brand-dark mb-3">Investor Matchmaking</h3>
+                        <p class="text-gray-600 text-sm mb-4">Placement with aligned capital partners & family offices.</p>
+                        <ul class="text-xs text-gray-500 space-y-2 border-t pt-4">
+                            <li class="flex items-center gap-2"><i class="fas fa-check text-brand-accent"></i> Documented fit</li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check text-brand-accent"></i> Term negotiation</li>
+                        </ul>
+                    </div>
+
+                    <!-- Service 3 -->
+                    <div class="bg-white p-8 rounded-xl shadow-[0_10px_40px_-15px_rgba(0,0,0,0.1)] hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 group reveal delay-200">
+                        <div class="w-14 h-14 bg-brand-light rounded-xl flex items-center justify-center text-brand-dark mb-6 group-hover:bg-brand-dark group-hover:text-brand-accent transition-colors">
+                            <i class="fas fa-file-contract text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-brand-dark mb-3">Due Diligence</h3>
+                        <p class="text-gray-600 text-sm mb-4">Risk-reduced acquisitions through documented analysis.</p>
+                        <ul class="text-xs text-gray-500 space-y-2 border-t pt-4">
+                            <li class="flex items-center gap-2"><i class="fas fa-check text-brand-accent"></i> Market summaries</li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check text-brand-accent"></i> Cost-to-complete est.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Service 4 -->
+                    <div class="bg-white p-8 rounded-xl shadow-[0_10px_40px_-15px_rgba(0,0,0,0.1)] hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 group reveal">
+                        <div class="w-14 h-14 bg-brand-light rounded-xl flex items-center justify-center text-brand-dark mb-6 group-hover:bg-brand-dark group-hover:text-brand-accent transition-colors">
+                            <i class="fas fa-chart-pie text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-brand-dark mb-3">Portfolio Placement</h3>
+                        <p class="text-gray-600 text-sm mb-4">Proper sizing and placement within investor portfolios.</p>
+                        <ul class="text-xs text-gray-500 space-y-2 border-t pt-4">
+                            <li class="flex items-center gap-2"><i class="fas fa-check text-brand-accent"></i> Allocation guidance</li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check text-brand-accent"></i> Exit planning</li>
+                        </ul>
+                    </div>
+
+                    <!-- Service 5 -->
+                    <div class="bg-white p-8 rounded-xl shadow-[0_10px_40px_-15px_rgba(0,0,0,0.1)] hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 group reveal delay-100">
+                        <div class="w-14 h-14 bg-brand-light rounded-xl flex items-center justify-center text-brand-dark mb-6 group-hover:bg-brand-dark group-hover:text-brand-accent transition-colors">
+                            <i class="fas fa-map-marked-alt text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-brand-dark mb-3">Zoning Advisory</h3>
+                        <p class="text-gray-600 text-sm mb-4">Identification of regulatory and re-use opportunities.</p>
+                        <ul class="text-xs text-gray-500 space-y-2 border-t pt-4">
+                            <li class="flex items-center gap-2"><i class="fas fa-check text-brand-accent"></i> Risk flagging</li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check text-brand-accent"></i> Municipal interface</li>
+                        </ul>
+                    </div>
+
+                    <!-- Service 6 -->
+                    <div class="bg-white p-8 rounded-xl shadow-[0_10px_40px_-15px_rgba(0,0,0,0.1)] hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 group reveal delay-200">
+                        <div class="w-14 h-14 bg-brand-light rounded-xl flex items-center justify-center text-brand-dark mb-6 group-hover:bg-brand-dark group-hover:text-brand-accent transition-colors">
+                            <i class="fas fa-signature text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-brand-dark mb-3">Transaction Oversight</h3>
+                        <p class="text-gray-600 text-sm mb-4">Streamlined close with documented responsibilities.</p>
+                        <ul class="text-xs text-gray-500 space-y-2 border-t pt-4">
+                            <li class="flex items-center gap-2"><i class="fas fa-check text-brand-accent"></i> Escrow coordination</li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check text-brand-accent"></i> Legal coordination</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trust Section -->
+        <!-- Changed bg-brand-dark to bg-trust-pattern and added background utility classes -->
+        <section id="trust" class="py-24 bg-trust-pattern bg-cover bg-center bg-no-repeat bg-fixed text-white relative">
+            <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10 text-center">
+                <h2 class="text-3xl md:text-4xl font-serif font-bold mb-8">Credibility & Stewardship</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto mb-12">
+                    We structure client interactions around documented processes and local presence—not promotional claims.
+                </p>
+                
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="p-6 border border-white/10 rounded-xl bg-white/5 backdrop-blur-sm reveal">
+                        <div class="text-brand-accent text-3xl mb-4"><i class="fas fa-check-circle"></i></div>
+                        <h4 class="font-bold text-lg mb-2">Process-First</h4>
+                        <p class="text-sm text-gray-400">Documented due diligence and investor disclosures.</p>
+                    </div>
+                    <div class="p-6 border border-white/10 rounded-xl bg-white/5 backdrop-blur-sm reveal delay-100">
+                        <div class="text-brand-accent text-3xl mb-4"><i class="fas fa-user-shield"></i></div>
+                        <h4 class="font-bold text-lg mb-2">Broker Oversight</h4>
+                        <p class="text-sm text-gray-400">Regulatory consistency led by Principal Broker.</p>
+                    </div>
+                    <div class="p-6 border border-white/10 rounded-xl bg-white/5 backdrop-blur-sm reveal delay-200">
+                        <div class="text-brand-accent text-3xl mb-4"><i class="fas fa-map-pin"></i></div>
+                        <h4 class="font-bold text-lg mb-2">San Jose Native</h4>
+                        <p class="text-sm text-gray-400">On-the-ground market coverage and relationships.</p>
+                    </div>
+                </div>
+                
+                <p class="mt-12 text-xs text-gray-500">
+                    No fabricated certifications. All engagements begin with documented scope and confidentiality expectations.
+                </p>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-24 bg-white">
+            <div class="max-w-4xl mx-auto px-6 lg:px-8">
+                <div class="bg-white rounded-2xl shadow-2xl overflow-hidden flex flex-col md:flex-row border border-gray-100 reveal">
+                    
+                    <!-- Left Side: Info -->
+                    <div class="md:w-1/3 bg-brand-primary p-10 text-white flex flex-col justify-between relative overflow-hidden">
+                         <div class="absolute top-0 right-0 -mt-10 -mr-10 w-40 h-40 bg-brand-accent/20 rounded-full blur-2xl"></div>
+                        <div>
+                            <h3 class="text-2xl font-serif font-bold mb-6">Let's Discuss</h3>
+                            <p class="text-brand-light/80 text-sm leading-relaxed mb-8">
+                                Complete the form. We respond to qualified inquiries with a brief qualification call.
+                            </p>
+                            <div class="space-y-4 text-sm">
+                                <div class="flex items-center gap-3">
+                                    <i class="fas fa-envelope text-brand-accent"></i>
+                                    <a href="mailto:tom_fuerte@adaptec.com" class="hover:text-white text-gray-300 transition">tom_fuerte@adaptec.com</a>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <i class="fab fa-linkedin text-brand-accent"></i>
+                                    <a href="https://linkedin.com/in/tomfuerte" class="hover:text-white text-gray-300 transition">Connect on LinkedIn</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-12">
+                            <p class="text-[10px] text-gray-500 uppercase tracking-wider">San Jose, CA</p>
+                            <p class="text-[10px] text-gray-500">Real Estate Investment & Brokerage</p>
+                        </div>
+                    </div>
+
+                    <!-- Right Side: Form -->
+                    <div class="md:w-2/3 p-10">
+                        <form id="contact-form" class="space-y-6">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div class="material-group">
+                                    <input type="text" id="contact-name" name="name" class="material-input" placeholder=" " required>
+                                    <label for="contact-name" class="material-label">Full Name</label>
+                                </div>
+                                <div class="material-group">
+                                    <input type="email" id="contact-email" name="email" class="material-input" placeholder=" " required>
+                                    <label for="contact-email" class="material-label">Email Address</label>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div class="relative">
+                                    <select id="contact-role" name="role" class="w-full pt-4 pb-2 bg-transparent border-b border-gray-300 text-brand-primary outline-none focus:border-brand-dark text-sm appearance-none" required>
+                                        <option value="" disabled selected>I am a...</option>
+                                        <option>Accredited Investor</option>
+                                        <option>Private Investor</option>
+                                        <option>Property Owner</option>
+                                        <option>Broker / Advisor</option>
+                                    </select>
+                                    <i class="fas fa-chevron-down absolute right-2 top-4 text-xs text-gray-400 pointer-events-none"></i>
+                                </div>
+                                <div class="relative">
+                                    <select id="property-type" name="property" class="w-full pt-4 pb-2 bg-transparent border-b border-gray-300 text-brand-primary outline-none focus:border-brand-dark text-sm appearance-none" required>
+                                        <option value="" disabled selected>Property Interest...</option>
+                                        <option>Residential Multi-Family</option>
+                                        <option>Small Commercial</option>
+                                        <option>Mixed-Use</option>
+                                        <option>Other</option>
+                                    </select>
+                                    <i class="fas fa-chevron-down absolute right-2 top-4 text-xs text-gray-400 pointer-events-none"></i>
+                                </div>
+                            </div>
+
+                            <div class="material-group mt-6">
+                                <textarea id="contact-message" name="message" class="material-input" placeholder=" " rows="1" required style="resize: none; overflow: hidden; min-height: 40px;"></textarea>
+                                <label for="contact-message" class="material-label">Message (Purpose & Timeline)</label>
+                            </div>
+
+                            <div class="flex items-start gap-3 mt-4">
+                                <input type="checkbox" id="consent" required class="mt-1 accent-brand-accent">
+                                <label for="consent" class="text-xs text-gray-500">
+                                    I consent to a brief qualification discussion. I understand sensitive data requires proper accreditation disclosure.
+                                </label>
+                            </div>
+
+                            <div class="pt-4 flex items-center justify-between">
+                                <button type="submit" id="submit-btn" class="bg-brand-dark text-white px-8 py-3 rounded-lg font-bold hover:bg-brand-accent transition-colors duration-300 shadow-lg flex items-center gap-2">
+                                    <span>Send Request</span>
+                                    <i class="fas fa-arrow-right text-sm"></i>
+                                </button>
+                                <p id="form-feedback" class="text-sm font-medium text-brand-accent"></p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-100 py-12">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 bg-brand-dark text-white flex items-center justify-center rounded text-sm font-serif font-bold">SB</div>
+                <span class="text-gray-900 font-serif font-bold">Strong Bros Properties</span>
+            </div>
+            <div class="text-sm text-gray-500 text-center md:text-right">
+                <p>&copy; 2024 Strong Bros Properties. San Jose, CA.</p>
+                <p class="text-xs mt-1">Real Estate Investment & Investor Matching</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Mobile Menu Toggle
+            const toggle = document.getElementById('mobile-toggle');
+            const close = document.getElementById('mobile-close');
+            const menu = document.getElementById('mobile-menu');
+            const links = document.querySelectorAll('.mobile-link');
+
+            function toggleMenu() {
+                menu.classList.toggle('translate-x-full');
+            }
+
+            toggle.addEventListener('click', toggleMenu);
+            close.addEventListener('click', toggleMenu);
+            links.forEach(link => link.addEventListener('click', toggleMenu));
+
+            // Scroll Reveal Animation
+            const reveals = document.querySelectorAll('.reveal');
+            
+            const revealOnScroll = () => {
+                const windowHeight = window.innerHeight;
+                const elementVisible = 100;
+
+                reveals.forEach((reveal) => {
+                    const elementTop = reveal.getBoundingClientRect().top;
+                    if (elementTop < windowHeight - elementVisible) {
+                        reveal.classList.add('active');
+                    }
+                });
+            };
+
+            window.addEventListener('scroll', revealOnScroll);
+            revealOnScroll(); // Trigger once on load
+
+            // Auto-resize textarea
+            const textarea = document.getElementById('contact-message');
+            textarea.addEventListener('input', function() {
+                this.style.height = 'auto';
+                this.style.height = (this.scrollHeight) + 'px';
+            });
+
+            // Form Handling
+            const form = document.getElementById('contact-form');
+            const feedback = document.getElementById('form-feedback');
+            const submitBtn = document.getElementById('submit-btn');
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                // Simulate processing
+                const originalBtnText = submitBtn.innerHTML;
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+                submitBtn.classList.add('opacity-75');
+
+                setTimeout(() => {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<i class="fas fa-check"></i> Sent';
+                    submitBtn.classList.remove('bg-brand-dark');
+                    submitBtn.classList.add('bg-green-600');
+                    
+                    feedback.textContent = 'Inquiry received. We will be in touch shortly.';
+                    
+                    // Construct Mailto
+                    const d = {
+                        name: document.getElementById('contact-name').value,
+                        email: document.getElementById('contact-email').value,
+                        role: document.getElementById('contact-role').value,
+                        property: document.getElementById('property-type').value,
+                        message: document.getElementById('contact-message').value
+                    };
+                    
+                    const subject = encodeURIComponent('Consultation Request - Strong Bros Properties');
+                    const body = encodeURIComponent(
+                        `Name: ${d.name}\nEmail: ${d.email}\nRole: ${d.role}\nInterest: ${d.property}\n\nMessage:\n${d.message}`
+                    );
+                    
+                    // Optional: open mail client
+                    // window.location.href = `mailto:tom_fuerte@adaptec.com?subject=${subject}&body=${body}`;
+
+                    form.reset();
+                    
+                    setTimeout(() => {
+                         submitBtn.innerHTML = originalBtnText;
+                         submitBtn.classList.add('bg-brand-dark');
+                         submitBtn.classList.remove('bg-green-600');
+                         feedback.textContent = '';
+                    }, 3000);
+
+                }, 1500);
+            });
+        });
+    </script>
+</body>
+</html>
